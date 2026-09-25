@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KDP Coloring Book Creator</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AI + human-in-the-loop publishing workflow</p>
+          <h1>KDP Coloring Book Creator</h1>
+          <p>Create a coloring book plan, generate page prompts, review subagent tasks, and export KDP-friendly PDFs plus production files.</p>
+        </div>
+        <button id="exportPdf" class="primary">Export PDF</button>
+      </section>
+
+      <section class="grid">
+        <form id="bookForm" class="panel">
+          <h2>Book setup</h2>
+          <label>Book title<input id="title" value="Cozy Garden Animals Coloring Book" /></label>
+          <label>Audience<input id="audience" value="Adults and teens who enjoy relaxing nature art" /></label>
+          <label>Theme<textarea id="theme">Whimsical garden animals, flowers, mushrooms, butterflies, cozy cottages, stress-relief pages</textarea></label>
+          <div class="two">
+            <label>Trim size<select id="trim"><option value="8.5x11">8.5 x 11 in</option><option value="8x10">8 x 10 in</option><option value="6x9">6 x 9 in</option></select></label>
+            <label>Pages<input id="pages" type="number" min="4" max="120" value="24" /></label>
+          </div>
+          <div class="two">
+            <label>Bleed<select id="bleed"><option value="false">No bleed</option><option value="true">Bleed artwork</option></select></label>
+            <label>Interior<input id="interior" value="Black-and-white line art" /></label>
+          </div>
+          <label>Manual human notes<textarea id="notes" placeholder="Add required animals, phrases, banned elements, page order notes..."></textarea></label>
+          <button type="submit">Generate automation plan</button>
+        </form>
+
+        <section class="panel">
+          <h2>AI automation interface</h2>
+          <div class="ai-box">
+            <label>AI instruction<textarea id="aiInstruction">Create unique, family-safe coloring page concepts. Avoid copyrighted characters, living artists' styles, logos, trademarks, and celebrity likenesses.</textarea></label>
+            <button id="runAgents">Run creator agents</button>
+          </div>
+          <div id="agents" class="agents"></div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Page prompts and manuscript</h2>
+          <div>
+            <button id="addPage">Add manual page</button>
+            <button id="exportJson">Export JSON</button>
+            <button id="exportSvg">Export SVG sample</button>
+          </div>
+        </div>
+        <div id="pagesList" class="pages"></div>
+      </section>
+
+      <section class="panel guidance">
+        <h2>Amazon KDP production checklist</h2>
+        <ul>
+          <li>For print books with bleed, upload the interior manuscript as PDF.</li>
+          <li>No-bleed print manuscripts can be uploaded as PDF, DOC, DOCX, RTF, HTML, or TXT; PDF is recommended for fixed coloring-page layout.</li>
+          <li>Cover files should be print-ready PDF; KDP cover templates can be downloaded as PNG or PDF.</li>
+          <li>Disclose AI-generated text/images/translations in the KDP publishing flow when AI output remains in the final book.</li>
+          <li>Keep final pages original and check for trademarks/copyright before selling.</li>
+        </ul>
+      </section>
+    </main>
+    <script src="src/app.js"></script>
+  </body>
+</html>
